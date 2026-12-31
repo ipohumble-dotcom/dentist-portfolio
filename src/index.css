@@ -1,0 +1,503 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #da291c;
+  --color-brand-dark: #a81a10;
+  --color-wine: #4d171b;
+  --color-ink: #161112;
+  --color-paper: #fbf8f7;
+  --color-blush: #fcecea;
+  --color-stone: #8d8b8c;
+  --color-mist: #d9d9d9;
+
+  --font-display: "Alexandria", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Alexandria", system-ui, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-ring: ring 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  /* RTL: المحتوى يبدأ من اليمين ويتحرك نحو اليمين */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(50%); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.6) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.1) rotate(45deg); }
+  }
+  @keyframes ring {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+/* ---------- ظهور العناصر عند التمرير ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- تحريك الشعار ---------- */
+.logo-part {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.logo-animated .logo-red {
+  animation: from-left 1.2s cubic-bezier(0.2, 0.9, 0.2, 1) 0.2s both;
+}
+.logo-animated .logo-grey {
+  animation: from-right 1.2s cubic-bezier(0.2, 0.9, 0.2, 1) 0.4s both;
+}
+.logo-animated .logo-child {
+  animation:
+    pop 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) 1.25s both,
+    bob 4s ease-in-out 2.4s infinite;
+}
+@keyframes from-left {
+  from { opacity: 0; transform: translate(-90px, 30px) rotate(-18deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes from-right {
+  from { opacity: 0; transform: translate(90px, 30px) rotate(18deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* ---------- قوس الابتسامة تحت العنوان ---------- */
+.smile-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.2s ease-out 1s forwards;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- ضوء يتبع المؤشر على البطاقات ---------- */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgb(218 41 28 / 0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+.dots {
+  background-image: radial-gradient(rgb(22 17 18 / 0.11) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* =====================================================
+   مجسمات ثلاثية الأبعاد (CSS 3D)
+   ===================================================== */
+
+/* قرص مجسّم */
+.coin3d {
+  display: inline-block;
+  position: relative;
+  flex-shrink: 0;
+  perspective: 600px;
+}
+.coin3d-body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(-28deg);
+  animation: coin-spin 5s ease-in-out infinite;
+}
+.coin3d-layer,
+.coin3d-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.coin3d-face {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+@keyframes coin-spin {
+  0% { transform: rotateY(-28deg); }
+  25% { transform: rotateY(28deg); }
+  50% { transform: rotateY(-28deg); }
+  80%, 100% { transform: rotateY(332deg); }
+}
+
+/* أساس المشاهد */
+.scene3d {
+  --px: 0;
+  --py: 0;
+  direction: ltr;
+  position: relative;
+  height: 340px;
+  perspective: 900px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y; /* السحب العمودي يبقى لتمرير الصفحة */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scene3d:active { cursor: grabbing; }
+.scene3d.is-paused *,
+.scene3d.is-paused *::before {
+  animation-play-state: paused !important;
+}
+
+/* ---------- الخريطة ---------- */
+.map-scale {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  margin: -122px 0 0 -140px;
+  transform-style: preserve-3d;
+  scale: 0.95;
+}
+.map-tilt,
+.map-sway {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.map-tilt {
+  transform: rotateX(calc(58deg - var(--py) * 18deg)) rotateZ(calc(-38deg + var(--px) * 70deg));
+  transition: transform 0.35s ease-out;
+}
+.map-sway { animation: sway 12s ease-in-out infinite; }
+@keyframes sway {
+  0%, 100% { transform: rotateZ(-9deg); }
+  50% { transform: rotateZ(9deg); }
+}
+.map-slab {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: #c9bfbd;
+}
+.map-ground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #ece7e5;
+}
+.map-road { position: absolute; background: #6d676a; }
+.map-road-main {
+  left: 0;
+  right: 0;
+  top: 156px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 14px;
+}
+.map-road-main::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 17px;
+  border-top: 2px dashed rgb(255 255 255 / 0.6);
+}
+.map-road-main span {
+  position: relative;
+  direction: rtl;
+  border-radius: 6px;
+  background: #fff;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.map-road-side { top: 0; bottom: 0; left: 144px; width: 26px; }
+.map-road-side + .map-park {
+  position: absolute;
+  left: 180px;
+  top: 76px;
+  width: 90px;
+  height: 70px;
+  z-index: -1;
+}
+.map-park { border-radius: 12px; background: #cfe3c4; }
+
+.box3d {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform: scale3d(1, 1, 0.01);
+  transition: transform 0.9s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.box3d > span { position: absolute; }
+.scene3d.is-seen .box3d,
+.map-car .box3d { transform: scale3d(1, 1, 1); }
+.box3d-windows {
+  background-image: linear-gradient(transparent 55%, rgb(255 255 255 / 0.65) 55% 80%, transparent 80%);
+  background-size: 100% 12px;
+}
+.box3d-windows-side {
+  background-image: linear-gradient(90deg, transparent 55%, rgb(255 255 255 / 0.65) 55% 80%, transparent 80%);
+  background-size: 12px 100%;
+}
+
+.map-ring {
+  position: absolute;
+  left: 119px;
+  top: 76px;
+  width: 80px;
+  height: 80px;
+  border: 3px solid #da291c;
+  border-radius: 50%;
+  transform: translateZ(1px);
+  animation: map-ring 2s ease-out infinite;
+}
+@keyframes map-ring {
+  from { transform: translateZ(1px) scale(0.6); opacity: 0.9; }
+  to { transform: translateZ(1px) scale(1.7); opacity: 0; }
+}
+
+.tree3d {
+  position: absolute;
+  width: 18px;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.tree3d span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 18px;
+  height: 26px;
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+  background:
+    radial-gradient(circle at 40% 35%, #7ccf7a 0, #2f8f45 8px, transparent 9px) top / 18px 18px no-repeat,
+    linear-gradient(#7a5236, #7a5236) bottom center / 3px 10px no-repeat;
+}
+
+.map-car {
+  position: absolute;
+  top: 176px;
+  left: 0;
+  transform-style: preserve-3d;
+  animation: drive 6s linear infinite;
+}
+@keyframes drive {
+  from { transform: translate3d(2px, 0, 1px); }
+  to { transform: translate3d(250px, 0, 1px); }
+}
+
+.map-pin-anchor {
+  position: absolute;
+  left: calc(var(--x) - 30px);
+  top: calc(var(--y) - 80px);
+  width: 60px;
+  height: 80px;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  /* فوق سطح العيادة ثم يقف عمودياً */
+  transform: translateZ(54px) rotateX(-90deg);
+}
+.map-pin-bounce,
+.map-pin-spin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.map-pin-bounce { animation: pin-bounce 2s cubic-bezier(0.45, 0, 0.4, 1) infinite; }
+.map-pin-spin {
+  transform: rotateY(20deg);
+  animation: spin-y 7s linear infinite;
+}
+@keyframes pin-bounce {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-30px); }
+}
+@keyframes spin-y {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+.pin3d,
+.pin3d-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pin3d { transform-style: preserve-3d; }
+.pin3d-face {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* ---------- فيسبوك ---------- */
+.fb-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(-6deg - var(--py) * 24deg)) rotateY(calc(var(--px) * 56deg));
+  transition: transform 0.35s ease-out;
+}
+.fb-center {
+  position: absolute;
+  left: -70px;
+  top: -88px;
+  width: 140px;
+  height: 140px;
+  transform-style: preserve-3d;
+  animation: float 4s ease-in-out infinite;
+}
+/* نحافظ على العمق بين القرص وحلقة الدوران */
+.fb-center .coin3d,
+.fb-orbit-face .coin3d {
+  perspective: none;
+  transform-style: preserve-3d;
+}
+.fb-shadow {
+  position: absolute;
+  left: -70px;
+  top: 92px;
+  width: 140px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(15 60 130 / 0.3), transparent);
+}
+.fb-ring {
+  position: absolute;
+  top: -18px;
+  transform-style: preserve-3d;
+  transform: rotateX(74deg);
+}
+.fb-ring-spin {
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: spin-z 10s linear infinite;
+}
+.fb-ring-line {
+  position: absolute;
+  left: -122px;
+  top: -122px;
+  width: 244px;
+  height: 244px;
+  border: 2px dashed rgb(24 119 242 / 0.35);
+  border-radius: 50%;
+}
+.fb-orbit-pos {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+/* دوران معاكس لتبقى الأيقونات مواجهة للمشاهد */
+.fb-orbit-face {
+  position: absolute;
+  left: -23px;
+  top: -23px;
+  width: 46px;
+  height: 46px;
+  transform-style: preserve-3d;
+  transform: rotateX(-74deg);
+  animation: orbit-face 10s linear infinite;
+}
+@keyframes spin-z {
+  from { transform: rotateZ(0deg); }
+  to { transform: rotateZ(360deg); }
+}
+@keyframes orbit-face {
+  from { transform: rotateZ(0deg) rotateX(-74deg); }
+  to { transform: rotateZ(-360deg) rotateX(-74deg); }
+}
+
+/* ---------- زر مجسّم ---------- */
+.btn3d {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 1rem;
+  padding: 1rem;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 6px 0 var(--edge), 0 14px 24px -8px var(--edge);
+  margin-bottom: 6px;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn3d:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--edge), 0 10px 18px -8px var(--edge); }
+.btn3d:active { transform: translateY(6px); box-shadow: 0 0 0 var(--edge); }
+
+@media (max-width: 639px) {
+  .scene3d { height: 310px; }
+  .map-scale { scale: 0.82; }
+}
+@media (max-width: 374px) {
+  .map-scale { scale: 0.63; }
+  .fb-scene .fb-stage { scale: 0.85; }
+}
