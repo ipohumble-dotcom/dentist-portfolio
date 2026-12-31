@@ -1,0 +1,22 @@
+name: Unzip project
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o *.zip -d temp_extract
+          if [ -f temp_extract/package.json ]; then
+            mv temp_extract/* .
+          else
+            mv temp_extract/*/* .
+          fi
+          rm -rf temp_extract *.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit -m "Extract website files"
+          git push
